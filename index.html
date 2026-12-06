@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>З Днем святого Миколая</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Marck+Script&family=Comfortaa:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--rose:#e8799f;--deep:#c2487a;--blush:#ffd9e6;--pale:#fff0f5;--white:#fffafc;--ink:#7a2a4d}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 30%,#fff 0%,var(--pale) 45%,var(--blush) 100%);font-family:'Comfortaa',system-ui,sans-serif;color:var(--ink)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.flake{position:absolute;top:-20px;color:#fff;text-shadow:0 0 4px var(--rose);animation:fall linear infinite;opacity:.9}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+
+#title{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:'Lobster','Marck Script',cursive;font-size:clamp(34px,8vw,84px);color:var(--deep);padding:0 20px;line-height:1.15;z-index:5;opacity:0;transition:opacity 1.6s ease,top 1.4s ease,font-size 1.4s ease;text-shadow:0 3px 0 #fff,0 8px 24px rgba(232,121,159,.35)}
+#title.show{opacity:1}
+#title.up{top:9%;font-size:clamp(24px,5vw,44px)}
+
+#stage{position:fixed;inset:0;transform-origin:50% 88%;transition:transform 3s cubic-bezier(.6,.05,.3,1)}
+#stage.zoom{transform:scale(1.7)}
+
+#nick{position:absolute;left:50%;bottom:20%;width:min(54vw,300px);aspect-ratio:300/420;transform:translateX(-170vw);transition:transform 3.6s cubic-bezier(.3,.6,.4,1),opacity 2.4s ease;z-index:3}
+#nick.in{transform:translateX(-50%)}
+#nick.gone{opacity:.0}
+#nick svg{width:100%;height:100%;overflow:visible}
+#nick.walk svg{animation:bob .6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(1.5deg)}}
+#arm{transform-origin:215px 235px;transition:transform .5s ease}
+#nick.throw #arm{transform:rotate(-70deg)}
+
+#env{position:absolute;left:50%;bottom:34%;width:170px;height:116px;margin-left:-85px;opacity:0;z-index:4;cursor:pointer;perspective:700px;background:none;border:0}
+#env.fly{animation:fly 1.5s cubic-bezier(.3,.7,.4,1) forwards}
+@keyframes fly{
+0%{opacity:1;transform:translate(60px,-30px) scale(.25) rotate(-40deg)}
+55%{opacity:1;transform:translate(10px,-150px) scale(.7) rotate(200deg)}
+100%{opacity:1;transform:translate(0,200px) scale(1) rotate(360deg)}}
+#env.ready{opacity:1;transform:translate(0,200px);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(0,200px) scale(1.07)}}
+#env:focus-visible{outline:3px solid var(--deep);outline-offset:8px;border-radius:8px}
+.eb{position:absolute;inset:0;background:linear-gradient(160deg,#fff,#ffe3ee);border-radius:8px;box-shadow:0 12px 30px rgba(194,72,122,.35)}
+.ef{position:absolute;inset:0;border-radius:8px;background:linear-gradient(135deg,transparent 50%,#ffc8dc 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 50%,#ffc8dc 50%) right/50% 100% no-repeat}
+.flap{position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(#ffb3cf,#ff9fc0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease;z-index:2}
+#env.open .flap{transform:rotateX(180deg)}
+.seal{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:16px;z-index:3;transition:opacity .4s}
+#env.open .seal{opacity:0}
+
+#hint{position:fixed;left:0;right:0;bottom:7%;text-align:center;font-size:clamp(18px,4vw,26px);font-weight:600;color:var(--deep);z-index:6;opacity:0;transition:opacity 1s;pointer-events:none}
+#hint.show{opacity:1;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-6px)}}
+
+#veil{position:fixed;inset:0;background:rgba(255,240,245,.8);backdrop-filter:blur(6px);z-index:8;opacity:0;pointer-events:none;transition:opacity .9s}
+#veil.show{opacity:1;pointer-events:auto}
+#letter{position:fixed;left:50%;top:50%;width:min(92vw,640px);max-height:88vh;overflow:auto;transform:translate(-50%,-40%) scale(.6);opacity:0;z-index:9;background:linear-gradient(#fff,#fff4f8);border:2px solid var(--blush);border-radius:18px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 70px rgba(194,72,122,.35);transition:all 1s cubic-bezier(.2,.8,.2,1);pointer-events:none;text-align:center}
+#letter.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
+#letter h2{font-family:'Lobster',cursive;font-weight:400;color:var(--deep);font-size:clamp(26px,6vw,40px);margin-bottom:18px}
+#letter p{font-family:'Marck Script','Comfortaa',cursive;font-size:clamp(20px,4.6vw,27px);line-height:1.55;color:var(--ink)}
+#letter .w{opacity:0;transition:opacity .6s}
+#letter .w.on{opacity:1}
+
+@media (prefers-reduced-motion:reduce){.flake{display:none}#nick.walk svg,#env.ready,#hint.show{animation:none}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<h1 id="title">Вітаю з днем святого Миколая</h1>
+
+<div id="stage">
+  <div id="nick" aria-hidden="true">
+    <svg viewBox="0 0 300 420">
+      <ellipse cx="150" cy="408" rx="90" ry="9" fill="#c2487a" opacity=".18"/>
+      <path d="M70 410 L82 190 Q150 160 218 190 L232 410 Z" fill="#f48fb1"/>
+      <path d="M70 410 L232 410 L230 392 L72 392 Z" fill="#fff"/>
+      <path d="M128 185 L150 410 L172 185 Z" fill="#fff"/>
+      <path d="M140 200h20v200h-20z" fill="#ffd1e1"/>
+      <rect x="80" y="196" width="140" height="14" rx="7" fill="#fff"/>
+      <g stroke="#fff" stroke-width="5" stroke-linecap="round"><line x1="40" y1="110" x2="40" y2="408"/></g>
+      <circle cx="40" cy="104" r="14" fill="none" stroke="#ffd1e1" stroke-width="6"/>
+      <path d="M82 200 L52 262" stroke="#f48fb1" stroke-width="26" stroke-linecap="round"/>
+      <circle cx="50" cy="268" r="14" fill="#ffe0cf"/>
+      <g id="arm"><path d="M218 200 L250 262" stroke="#f48fb1" stroke-width="26" stroke-linecap="round"/><circle cx="252" cy="268" r="14" fill="#ffe0cf"/></g>
+      <path d="M95 130 Q90 215 150 245 Q210 215 205 130 Z" fill="#fff"/>
+      <circle cx="150" cy="120" r="48" fill="#ffe0cf"/>
+      <path d="M100 118 Q110 190 150 215 Q190 190 200 118 Q175 160 150 160 Q125 160 100 118Z" fill="#fff"/>
+      <path d="M118 150 Q150 130 182 150 Q150 172 118 150Z" fill="#fff"/>
+      <circle cx="130" cy="112" r="4" fill="#7a2a4d"/><circle cx="170" cy="112" r="4" fill="#7a2a4d"/>
+      <circle cx="120" cy="128" r="8" fill="#ffa6c4" opacity=".7"/><circle cx="180" cy="128" r="8" fill="#ffa6c4" opacity=".7"/>
+      <path d="M138 134 Q150 144 162 134" stroke="#c2487a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M100 82 Q150 20 200 82 Z" fill="#fff"/>
+      <path d="M150 2 Q112 40 100 84 L200 84 Q188 40 150 2Z" fill="#fff" stroke="#ffd1e1" stroke-width="3"/>
+      <rect x="98" y="76" width="104" height="16" rx="6" fill="#e8799f"/>
+      <path d="M150 20v50M130 44h40" stroke="#e8799f" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <button id="env" aria-label="Відкрити конверт">
+    <div class="eb"></div><div class="ef"></div><div class="flap"></div><div class="seal">♥</div>
+  </button>
+</div>
+
+<div id="hint" aria-live="polite">Натисни на конверт</div>
+<div id="veil"></div>
+<article id="letter" aria-live="polite">
+  <h2>З Днем святого Миколая</h2>
+  <p id="txt">Ня Колумбіна пікмі тян, це супер неожидане привітання з святим Миколаєм, ти дуже хороша людина з правильними моральними цінностями мені вони подобаються, тому це робить тебе тільки ще класнішою, також ти не стісняйся говорити про проблеми якщо вони десь виникають і просто сміливо ідеш на зустріч до нових викликів, тому я сподіваюся що Миколай буде тобі і надалі приносити тільки все хороше, і буде оберігати від усього поганого!!!!♥️</p>
+</article>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var title=$('title'),nick=$('nick'),env=$('env'),stage=$('stage'),hint=$('hint'),letter=$('letter'),veil=$('veil');
+  var hintTimer=null,opened=false;
+
+  // snow
+  var snow=$('snow'),sym=['❄','❅','✿','•'];
+  for(var i=0;i<26;i++){var f=document.createElement('span');f.className='flake';f.textContent=sym[i%4];
+    f.style.left=Math.random()*100+'%';f.style.fontSize=(10+Math.random()*16)+'px';
+    f.style.animationDuration=(9+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*15)+'s';snow.appendChild(f);}
+
+  // wrap letter words for gentle reveal
+  var txt=$('txt'),words=txt.textContent.split(' ');
+  txt.innerHTML=words.map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+
+  function t(fn,ms){setTimeout(fn,ms)}
+
+  // sequence
+  t(function(){title.classList.add('show')},300);
+  t(function(){title.classList.add('up')},3600);
+  t(function(){nick.classList.add('in','walk')},4200);
+  t(function(){nick.classList.remove('walk');nick.classList.add('throw')},8000);
+  t(function(){env.classList.add('fly')},8400);
+  t(function(){stage.classList.add('zoom');nick.classList.add('gone')},9500);
+  t(function(){
+    env.classList.remove('fly');env.classList.add('ready');
+    hintTimer=setTimeout(function(){if(!opened)hint.classList.add('show')},40000);
+  },12600);
+
+  env.addEventListener('click',function(){
+    if(opened||!env.classList.contains('ready'))return;
+    opened=true;clearTimeout(hintTimer);hint.classList.remove('show');
+    env.style.animation='none';env.classList.add('open');
+    t(function(){veil.classList.add('show');letter.classList.add('show');
+      var ws=txt.querySelectorAll('.w');
+      ws.forEach(function(w,i){setTimeout(function(){w.classList.add('on')},900+i*110)});
+    },1000);
+  });
+})();
+</script>
+</body>
+</html>
